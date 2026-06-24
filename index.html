@@ -1,15 +1,110 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Re-Gen E-Waste Club</title>
+    <title>Re-Gen Certificate Verification</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 40px;
+            background: #0f172a;
+            color: white;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
 </head>
 
-<body style="font-family:Arial;text-align:center;padding:50px;">
+<body>
+
+<div class="box">
 
     <h1>♻ Re-Gen E-Waste Club</h1>
-    <h2>Website Successfully Deployed ✔</h2>
+    <h2>Certificate Verification System</h2>
 
-    <p>This is your first working GitHub Pages site.</p>
+    <p>Enter Certificate ID to verify</p>
+
+    <input type="text" id="certID" placeholder="e.g. REG-EX-2026-001">
+    <br>
+    <button onclick="verify()">Verify</button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+const certificates = {
+    "REG-EX-2026-001": "Efrata Daniel - Excellence",
+    "REG-EX-2026-002": "Efrata Mekonen - Excellence",
+    "REG-EX-2026-003": "Rekik Sharew - Excellence",
+    "REG-EX-2026-004": "Rakeb Sharew - Excellence",
+    "REG-EX-2026-005": "Hermela Tezera - Excellence",
+    "REG-EX-2026-006": "Blen Bizuneh - Excellence",
+    "REG-EX-2026-007": "Niyat Tewodros - Excellence",
+    "REG-EX-2026-008": "Saron B/Meskel - Excellence",
+    "REG-EX-2026-009": "Ruth - Excellence",
+    "REG-EX-2026-010": "Sofonias - Excellence",
+    "REG-EX-2026-011": "Leul - Excellence",
+
+    "REG-AP-2026-012": "Amerti Bikila - Appreciation",
+    "REG-AP-2026-013": "Kal Solomon - Appreciation",
+    "REG-AP-2026-014": "Heaven Tesfatsion - Appreciation",
+    "REG-AP-2026-015": "Abiya Gulelat - Appreciation",
+    "REG-AP-2026-016": "Ruhama - Appreciation",
+    "REG-AP-2026-017": "Emnetsion - Appreciation",
+    "REG-AP-2026-018": "Elda - Appreciation",
+    "REG-AP-2026-019": "Saba Assefa - Appreciation",
+    "REG-AP-2026-020": "Nanati - Appreciation",
+    "REG-AP-2026-021": "Soliana Zerihun - Appreciation",
+    "REG-AP-2026-022": "Friend - Appreciation",
+    "REG-AP-2026-023": "Bitanya - Appreciation",
+
+    "REG-PA-2026-024": "Obed Yididiya - Participation",
+    "REG-PA-2026-025": "Yafet - Participation",
+    "REG-PA-2026-026": "Nahom - Participation"
+};
+
+function verify() {
+    let id = document.getElementById("certID").value.trim();
+    let result = document.getElementById("result");
+
+    if (certificates[id]) {
+        result.innerHTML = "✅ VERIFIED<br><br>" + certificates[id];
+    } else {
+        result.innerHTML = "❌ Certificate Not Found";
+    }
+}
+
+</script>
 
 </body>
 </html>
