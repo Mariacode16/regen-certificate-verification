@@ -1,110 +1,189 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Re-Gen Certificate Verification</title>
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Re-Gen E-Waste Club Verification</title>
     <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-            padding: 40px;
-            background: #0f172a;
-            color: white;
-        }
-
-        .box {
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 12px;
-            max-width: 600px;
-            margin: auto;
-        }
-
-        input {
-            width: 80%;
-            padding: 12px;
-            margin-top: 15px;
-            border-radius: 8px;
-            border: none;
-        }
-
-        button {
-            margin-top: 10px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .result {
-            margin-top: 20px;
-            font-size: 18px;
-        }
+      body {
+        margin: 0;
+        font-family:
+          Segoe UI,
+          Arial;
+        background: radial-gradient(circle at top, #154b8a, #04070f 60%, #000);
+        color: #d9d9d9;
+      }
+      body:before,
+      body:after {
+        content: "";
+        position: fixed;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        z-index: -1;
+      }
+      body:before {
+        background: #29b6ff;
+        top: -120px;
+        left: -120px;
+      }
+      body:after {
+        background: #0066ff;
+        right: -120px;
+        bottom: -120px;
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(10px);
+        border: 1px solid #2ea8ff;
+        border-radius: 22px;
+        padding: 35px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(41, 182, 255, 0.35);
+      }
+      .logo {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        border-radius: 50%;
+        border: 3px solid #4fc3ff;
+        padding: 8px;
+        background: #07121f;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      label,
+      footer,
+      td {
+        color: silver;
+        font-weight: 700;
+      }
+      .tag {
+        letter-spacing: 2px;
+        color: #9fdfff;
+      }
+      input {
+        width: 100%;
+        padding: 16px;
+        border-radius: 12px;
+        background: #09131f;
+        color: #fff;
+        border: 2px solid #2ea8ff;
+      }
+      button {
+        margin-top: 18px;
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #007bff, #43c6ff);
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .result {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 16px;
+      }
+      .ok {
+        display: block;
+        background: #0b2618;
+        border: 2px solid #42ff9b;
+      }
+      .bad {
+        display: block;
+        background: #2b0d10;
+        border: 2px solid #ff6b7b;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td {
+        padding: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
     </style>
-</head>
-
-<body>
-
-<div class="box">
-
-    <h1>♻ Re-Gen E-Waste Club</h1>
-    <h2>Certificate Verification System</h2>
-
-    <p>Enter Certificate ID to verify</p>
-
-    <input type="text" id="certID" placeholder="e.g. REG-EX-2026-001">
-    <br>
-    <button onclick="verify()">Verify</button>
-
-    <div class="result" id="result"></div>
-
-</div>
-
-<script>
-
-const certificates = {
-    "REG-EX-2026-001": "Efrata Daniel - Excellence",
-    "REG-EX-2026-002": "Efrata Mekonen - Excellence",
-    "REG-EX-2026-003": "Rekik Sharew - Excellence",
-    "REG-EX-2026-004": "Rakeb Sharew - Excellence",
-    "REG-EX-2026-005": "Hermela Tezera - Excellence",
-    "REG-EX-2026-006": "Blen Bizuneh - Excellence",
-    "REG-EX-2026-007": "Niyat Tewodros - Excellence",
-    "REG-EX-2026-008": "Saron B/Meskel - Excellence",
-    "REG-EX-2026-009": "Ruth - Excellence",
-    "REG-EX-2026-010": "Sofonias - Excellence",
-    "REG-EX-2026-011": "Leul - Excellence",
-
-    "REG-AP-2026-012": "Amerti Bikila - Appreciation",
-    "REG-AP-2026-013": "Kal Solomon - Appreciation",
-    "REG-AP-2026-014": "Heaven Tesfatsion - Appreciation",
-    "REG-AP-2026-015": "Abiya Gulelat - Appreciation",
-    "REG-AP-2026-016": "Ruhama - Appreciation",
-    "REG-AP-2026-017": "Emnetsion - Appreciation",
-    "REG-AP-2026-018": "Elda - Appreciation",
-    "REG-AP-2026-019": "Saba Assefa - Appreciation",
-    "REG-AP-2026-020": "Nanati - Appreciation",
-    "REG-AP-2026-021": "Soliana Zerihun - Appreciation",
-    "REG-AP-2026-022": "Friend - Appreciation",
-    "REG-AP-2026-023": "Bitanya - Appreciation",
-
-    "REG-PA-2026-024": "Obed Yididiya - Participation",
-    "REG-PA-2026-025": "Yafet - Participation",
-    "REG-PA-2026-026": "Nahom - Participation"
-};
-
-function verify() {
-    let id = document.getElementById("certID").value.trim();
-    let result = document.getElementById("result");
-
-    if (certificates[id]) {
-        result.innerHTML = "✅ VERIFIED<br><br>" + certificates[id];
-    } else {
-        result.innerHTML = "❌ Certificate Not Found";
-    }
-}
-
-</script>
-
-</body>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <img src="1000001972.jpg" class="logo" />
+        <h1>RE-GEN E-WASTE CLUB</h1>
+        <h3 class="tag">"TURN WASTE INTO OPPORTUNITY"</h3>
+        <p>Official Certificate Verification Portal</p>
+        <input
+          id="certID"
+          placeholder="Enter Certificate ID (e.g. REG-EX-2026-001)"
+        />
+        <button onclick="verify()">VERIFY CERTIFICATE</button>
+        <div id="result" class="result"></div>
+        <footer>
+          <hr />
+          <p>Official Certificate Verification System</p>
+          <p>Designed & Managed by <b>Mariamawit B.</b></p>
+          <p><b>Founder & President</b><br />Re-Gen E-Waste Club</p>
+        </footer>
+      </div>
+    </div>
+    <script>
+      const certificates = {
+        "REG-EX-2026-001": ["Efrata Daniel", "Certificate of Excellence"],
+        "REG-EX-2026-002": ["Efrata Mekonen", "Certificate of Excellence"],
+        "REG-EX-2026-003": ["Rekik Sharew", "Certificate of Excellence"],
+        "REG-EX-2026-004": ["Rakeb Sharew", "Certificate of Excellence"],
+        "REG-EX-2026-005": ["Hermela Tezera", "Certificate of Excellence"],
+        "REG-EX-2026-006": ["Blen Bizuneh", "Certificate of Excellence"],
+        "REG-EX-2026-007": ["Niyat Tewodros", "Certificate of Excellence"],
+        "REG-EX-2026-008": ["Saron B/Meskel", "Certificate of Excellence"],
+        "REG-EX-2026-009": ["Ruth Teshome", "Certificate of Excellence"],
+        "REG-EX-2026-010": ["Sofonias Esayas", "Certificate of Excellence"],
+        "REG-EX-2026-011": ["Leul Wondifraw", "Certificate of Excellence"],
+        "REG-AP-2026-012": ["Amerti Bikila", "Certificate of Appreciation"],
+        "REG-AP-2026-013": ["Kal Solomon", "Certificate of Appreciation"],
+        "REG-AP-2026-014": ["Heaven Tesfatsion", "Certificate of Appreciation"],
+        "REG-AP-2026-015": ["Abiya Gulelat", "Certificate of Appreciation"],
+        "REG-AP-2026-016": ["Ruhama geremew", "Certificate of Appreciation"],
+        "REG-AP-2026-017": ["Emnetsion Ayalneh", "Certificate of Appreciation"],
+        "REG-AP-2026-018": ["Elda Getachew", "Certificate of Appreciation"],
+        "REG-AP-2026-019": ["Saba Assefa", "Certificate of Appreciation"],
+        "REG-AP-2026-020": ["Nanati Debebe", "Certificate of Appreciation"],
+        "REG-AP-2026-021": ["Soliana Zerihun", "Certificate of Appreciation"],
+        "REG-AP-2026-022": ["Gelila fikadu", "Certificate of Appreciation"],
+        "REG-AP-2026-023": ["Bitanya Habtamu", "Certificate of Appreciation"],
+        "REG-PA-2026-024": ["Obed Yididiya", "Certificate of Participation"],
+        "REG-PA-2026-025": ["Yafet Tewodros", "Certificate of Participation"],
+        "REG-PA-2026-026": ["Nahom Samuel", "Certificate of Participation"],
+        "REG-PA-2026-027": ["Yididiya Wario", "Certificate of Participation"],
+      };
+      function verify() {
+        let id = document.getElementById("certID").value.trim().toUpperCase();
+        let r = document.getElementById("result");
+        if (certificates[id]) {
+          let d = certificates[id];
+          r.className = "result ok";
+          r.innerHTML = `<h2>✔ VERIFIED CERTIFICATE</h2><table><tr><td>Certificate Holder</td><td>${d[0]}</td></tr><tr><td>Certificate Type</td><td>${d[1]}</td></tr><tr><td>Certificate ID</td><td>${id}</td></tr><tr><td>Issued By</td><td>Re-Gen E-Waste Club</td></tr><tr><td>Status</td><td>Official & Valid</td></tr></table>`;
+        } else {
+          r.className = "result bad";
+          r.innerHTML =
+            "<h2>✖ CERTIFICATE NOT FOUND</h2><p>This Certificate ID does not exist in the official registry.</p>";
+        }
+      }
+      document.getElementById("certID").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") verify();
+      });
+    </script>
+  </body>
 </html>
